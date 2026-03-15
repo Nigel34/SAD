@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Portal - Register</title>
+
+    <!-- Bootstrap 4 CDN -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+          integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css"
+          integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body>
+    <h1>Student Registration</h1>
+    <form action="{% url 'register' %}" method="POST"  >
+           {% csrf_token %}
+        <p>
+            <label for="reg-fname">First Name:</label><br>
+            <input type="text" id="reg-fname" name="first_name" required>
+        </p>
+        <p>
+            <label for="reg-lname">Last Name:</label><br>
+            <input type="text" id="reg-lname" name="last_name" required>
+        </p>
+        <p>
+            <label for="reg-email">School Email Address:</label><br>
+            <input type="email" id="reg-email" name="email" required>
+        </p>
+        <p>
+            <label for="reg-pass">Create Password:</label><br>
+            <input type="password" id="reg-pass" name="new_password" minlength="8" required>
+        </p>
+        <p>
+            <label for="reg-confirm">Confirm Password:</label><br>
+            <input type="password" id="reg-confirm" name="confirm_password" required>
+        </p>
+        <p>
+            <button type="submit">Register Account</button>
+        </p>
+    
+
+    <p><a href="{% url 'login' %}">Already have an account? Login here</a></p>
+    </form>
+</body>
+</html>
